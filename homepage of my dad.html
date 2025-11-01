@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emmanual's Auto Electrician & Mechanical Workshop</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    :root {
+      --primary: #004080;
+      --secondary: #f38020;
+      --accent: #ffcc00;
+      --dark: #000;
+      --light: #f4f4f4;
+      --red: #e53935;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    
+    header {
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .logo {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+      animation: fadeInDown 1s ease-out;
+    }
+    
+    .tagline {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+      animation: fadeIn 1.5s ease-out;
+    }
+    
+    .emergency-banner {
+      background-color: #d9534f;
+      color: white;
+      padding: 12px 20px;
+      font-weight: bold;
+      animation: pulse 2s infinite, shake 0.5s 3;
+      margin-top: 20px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    
+    nav {
+      background-color: var(--primary);
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      padding: 8px 15px;
+      border-radius: 5px;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    nav a:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    nav a:hover:before {
+      left: 100%;
+    }
+    
+    nav a:hover {
+      color: var(--accent);
+      background-color: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+    
+    .container {
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .hero {
+      position: relative;
+      margin: 20px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      animation: zoomIn 1s ease-out;
+    }
+    
+    .hero-image {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .hero-text {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .hero-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      animation: slideInLeft 1s ease-out;
+    }
+    
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+      animation: slideInRight 1s ease-out;
+    }
+    
+    .cta-button {
+      background-color: var(--secondary);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 20px;
+      font-weight: bold;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      animation: bounceIn 1.5s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button:after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+    
+    .cta-button:hover:after {
+      animation: ripple 1s ease-out;
+    }
+    
+    .cta-button:hover {
+      background-color: #e46b00;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin: 40px 0 30px;
+      position: relative;
+      font-size: 2.2rem;
+      color: var(--primary);
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background-color: var(--secondary);
+      margin: 15px auto;
+      border-radius: 2px;
+      animation: expandWidth 1s ease-out 0.5s both;
+    }
+    
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    
+    .info-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    .info-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .info-box i {
+      font-size: 40px;
+      color: var(--primary);
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+    
+    .info-box:hover i {
+      transform: scale(1.2) rotate(5deg);
+      color: var(--red);
+    }
+    
+    .info-box h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+    
+    .service-options {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .service-button {
+      background-color: var(--primary);
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      animation: fadeIn 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .service-button:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .service-button:hover:before {
+      left: 100%;
+    }
+    
+    .service-button:hover {
+      background-color: #002050;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .service-button.active {
+      background-color: var(--secondary);
+      animation: pulse 2s infinite;
+    }
+    
+    .service-detail {
+      background-color: white;
+      padding: 30px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .service-detail.active {
+      display: block;
+    }
+    
+    .service-detail h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+    
+    .service-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      transition: all 0.3s;
+      animation: slideInUp 0.5s ease-out;
+    }
+    
+    .feature-item:hover {
+      background: #f0f0f0;
+      transform: translateX(5px);
+    }
+    
+    .feature-item i {
+      color: var(--secondary);
+      font-size: 20px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    
+    .feature-item h4 {
+      margin: 0 0 8px 0;
+      color: var(--primary);
+    }
+    
+    .feature-item p {
+      margin: 0;
+      color: #666;
+    }
+    
+    .booking-form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin: 50px auto;
+      max-width: 800px;
+      border: 1px solid #e0e0e0;
+      animation: zoomIn 1s ease-out;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      animation: fadeInUp 0.5s ease-out;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border 0.3s;
+      font-family: inherit;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0,64,128,0.1);
+      transform: scale(1.02);
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .form-row .form-group {
+      flex: 1;
+    }
+    
+    .btn-submit {
+      background-color: var(--secondary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      margin: 30px auto 0;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-submit:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn-submit:hover:before {
+      left: 100%;
+    }
+    
+    .btn-submit:hover {
+      background-color: #e46b00;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .testimonials {
+      margin: 60px 0;
+    }
+    
+    .testimonial-slider {
+      display: flex;
+      overflow-x: auto;
+      gap: 30px;
+      padding: 20px 10px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .testimonial-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      min-width: 300px;
+      scroll-snap-align: start;
+      position: relative;
+      border: 1px solid #e0e0e0;
+      animation: fadeIn 1s ease-out;
+    }
+    
+    .testimonial-card i {
+      color: var(--accent);
+      font-size: 24px;
+      opacity: 0.7;
+    }
+    
+    .testimonial-text {
+      margin: 20px 0;
+      font-style: italic;
+      line-height: 1.6;
+    }
+    
+    .testimonial-author {
+      font-weight: bold;
+      text-align: right;
+      color: var(--primary);
+    }
+    
+    .rating {
+      color: var(--accent);
+      margin: 10px 0;
+    }
+    
+    .brands {
+      margin: 60px 0;
+      text-align: center;
+    }
+    
+    .brand-logos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 30px;
+      align-items: center;
+    }
+    
+    .brand-logos img {
+      height: 60px;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: all 0.3s;
+      animation: fadeIn 1s ease-out;
+    }
+    
+    .brand-logos img:hover {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    
+    .red-car-logos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 40px 0;
+      padding: 20px;
+      background: rgba(229, 57, 53, 0.05);
+      border-radius: 10px;
+    }
+    
+    .red-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s;
+      animation: bounceIn 1s ease-out;
+    }
+    
+    .red-logo:hover {
+      transform: translateY(-10px);
+    }
+    
+    .red-logo i {
+      font-size: 40px;
+      color: var(--red);
+      margin-bottom: 10px;
+      transition: all 0.3s;
+    }
+    
+    .red-logo:hover i {
+      transform: scale(1.2) rotate(10deg);
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+    }
+    
+    .red-logo span {
+      font-weight: bold;
+      color: var(--dark);
+    }
+    
+    .stats {
+      background-color: var(--primary);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+      margin: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stats:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      z-index: 1;
+    }
+    
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .stat-item {
+      padding: 20px;
+      animation: countUp 2s ease-out;
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      margin: 10px 0;
+      color: var(--accent);
+    }
+    
+    .gallery {
+      margin: 60px 0;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      height: 200px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      animation: zoomIn 0.5s ease-out;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      color: white;
+      padding: 15px;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+    
+    .gallery-item:hover .gallery-caption {
+      transform: translateY(0);
+    }
+    
+    .faq {
+      margin: 60px 0;
+    }
+    
+    .accordion {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .accordion-item {
+      margin-bottom: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border: 1px solid #e0e0e0;
+      animation: slideInUp 0.5s ease-out;
+    }
+    
+    .accordion-header {
+      background-color: white;
+      padding: 15px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      transition: background-color 0.3s;
+      color: var(--primary);
+    }
+    
+    .accordion-header:hover {
+      background-color: #f9f9f9;
+    }
+    
+    .accordion-header i {
+      transition: transform 0.3s;
+      color: var(--secondary);
+    }
+    
+    .accordion-header.active i {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-content {
+      background-color: white;
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease;
+    }
+    
+    .accordion-content.active {
+      padding: 20px;
+      max-height: 500px;
+    }
+    
+    .accordion-content p {
+      margin: 0;
+      line-height: 1.6;
+    }
+    
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 60px 0 20px;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+    
+    .footer-column h3 {
+      color: var(--accent);
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+      font-size: 1.5rem;
+    }
+    
+    .footer-column h3:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 2px;
+      background-color: var(--secondary);
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent);
+      transform: translateX(5px);
+    }
+    
+    .footer-links i {
+      width: 20px;
+      text-align: center;
+      color: var(--secondary);
+    }
+    
+    .contact-info {
+      margin-top: 20px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .contact-item i {
+      color: var(--secondary);
+      font-size: 20px;
+      width: 20px;
+      text-align: center;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      transition: all 0.3s;
+      text-decoration: none;
+      animation: bounceIn 1s ease-out;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--secondary);
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: var(--secondary);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 99;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      border: none;
+      animation: bounce 2s infinite;
+    }
+    
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background-color: #e46b00;
+      transform: translateY(-5px);
+    }
+    
+    .map-container {
+      height: 400px;
+      margin: 40px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border: 1px solid #e0e0e0;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      animation: slideInUp 1s ease-out;
+    }
+    
+    .price-table th, .price-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    .price-table th {
+      background-color: var(--primary);
+      color: white;
+      font-weight: bold;
+    }
+    
+    .price-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    
+    .price-table tr:hover {
+      background-color: #f1f1f1;
+      transform: scale(1.01);
+      transition: all 0.3s;
+    }
+    
+    .price {
+      color: var(--secondary);
+      font-weight: bold;
+    }
+    
+    .form-message {
+      display: none;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .form-message.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .form-message.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .form-message i {
+      font-size: 24px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    
+    /* Animation Keyframes */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+      20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInDown {
+      from { 
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInLeft {
+      from { 
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes slideInRight {
+      from { 
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes slideInUp {
+      from { 
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes zoomIn {
+      from { 
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to { 
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      70% {
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+    
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 80px; }
+    }
+    
+    @keyframes ripple {
+      0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(20, 20);
+        opacity: 0;
+      }
+    }
+    
+    @keyframes countUp {
+      from { 
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to { 
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header-content {
+        padding: 20px;
+      }
+      
+      .logo {
+        font-size: 2rem;
+      }
+      
+      nav a {
+        display: block;
+        margin: 10px 0;
+        padding: 10px;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+      
+      .hero-overlay {
+        padding: 20px;
+      }
+      
+      .hero-text h2 {
+        font-size: 1.8rem;
+      }
+      
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .service-options {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .service-button {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .testimonial-slider {
+        padding: 10px 5px;
+      }
+      
+      .brand-logos {
+        gap: 20px;
+      }
+      
+      .brand-logos img {
+        height: 40px;
+      }
+      
+      .red-car-logos {
+        gap: 20px;
+      }
+      
+      .red-logo i {
+        font-size: 30px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 10px;
+      }
+      
+      .hero-image {
+        height: 300px;
+      }
+      
+      .logo {
+        font-size: 1.5rem;
+      }
+      
+      .emergency-banner {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo"><i class="fas fa-car-mechanic"></i> Emmanual's Auto Workshop</div>
+      <div class="tagline">Expert Auto Electrical & Mechanical Services in Diepkloof</div>
+      <div class="emergency-banner">
+        <i class="fas fa-phone-alt"></i> 24/7 Emergency Services: 072 235 0123
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#home"><i class="fas fa-home"></i> Home</a>
+    <a href="#services"><i class="fas fa-tools"></i> Services</a>
+    <a href="#pricing"><i class="fas fa-tag"></i> Pricing</a>
+    <a href="#gallery"><i class="fas fa-camera"></i> Gallery</a>
+    <a href="#testimonials"><i class="fas fa-comments"></i> Testimonials</a>
+    <a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+  </nav>
+
+  <div class="container">
+    <section id="home" class="hero">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32d8cdf2a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Auto workshop" class="hero-image">
+      <div class="hero-overlay">
+        <div class="hero-text">
+          <h2>Your Trusted Auto Repair Partner</h2>
+          <p>With over 10 years of experience, we provide top-quality electrical and mechanical services for all vehicle makes and models.</p>
+          <a href="#booking" class="cta-button"><i class="fas fa-calendar-check"></i> Book Appointment Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Our Professional Services</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto;">We offer comprehensive auto repair services using state-of-the-art equipment and genuine parts. Our certified technicians are experts in both electrical and mechanical systems.</p>
+
+      <div class="service-options">
+        <button class="service-button active" onclick="showService('inspection')">
+          <i class="fas fa-search"></i> Inspection
+        </button>
+        <button class="service-button" onclick="showService('repair')">
+          <i class="fas fa-wrench"></i> Repair
+        </button>
+        <button class="service-button" onclick="showService('diagnostics')">
+          <i class="fas fa-laptop-code"></i> Diagnostics
+        </button>
+        <button class="service-button" onclick="showService('maintenance')">
+          <i class="fas fa-oil-can"></i> Maintenance
+        </button>
+        <button class="service-button" onclick="showService('electrical')">
+          <i class="fas fa-bolt"></i> Electrical
+        </button>
+      </div>
+
+      <div id="inspection" class="service-detail active">
+        <h3><i class="fas fa-search"></i> Comprehensive Vehicle Inspection</h3>
+        <p>Our thorough inspection service identifies potential issues before they become major problems, saving you time and money in the long run.</p>
+        
+        <div class="service-features">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Engine Health Check</h4>
+              <p>Detailed examination of engine components and performance</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Brake System Analysis</h4>
+              <p>Inspection of pads, rotors, and hydraulic systems</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Suspension Evaluation</h4>
+              <p>Check of shocks, struts, and steering components</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Electrical System Scan</h4>
+              <p>Diagnostic scan of all electrical components and wiring</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="repair" class="service-detail">
+        <h3><i class="fas fa-wrench"></i> Professional Repair Services</h3>
+        <p>From minor fixes to major overhauls, our skilled technicians can handle all your vehicle repair needs with precision and care.</p>
+        
+        <div class="service-features">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Engine Repair</h4>
+              <p>Complete engine diagnostics, repair, and rebuilding</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Transmission Service</h4>
+              <p>Automatic and manual transmission repairs</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Brake System Repair</h4>
+              <p>Complete brake system service and repair</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Suspension Work</h4>
+              <p>Shocks, struts, and steering system repairs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="diagnostics" class="service-detail">
+        <h3><i class="fas fa-laptop-code"></i> Advanced Computer Diagnostics</h3>
+        <p>Our state-of-the-art diagnostic equipment can quickly identify even the most complex vehicle issues, saving you time and money.</p>
+        
+        <div class="service-features">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Fault Code Reading</h4>
+              <p>Read and interpret all vehicle diagnostic trouble codes</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Real-time Monitoring</h4>
+              <p>Monitor vehicle systems while in operation</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Electrical Testing</h4>
+              <p>Comprehensive electrical system testing</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Performance Analysis</h4>
+              <p>Detailed engine and transmission performance analysis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="maintenance" class="service-detail">
+        <h3><i class="fas fa-oil-can"></i> Preventive Maintenance</h3>
+        <p>Regular maintenance is key to keeping your vehicle running smoothly and avoiding costly repairs down the road.</p>
+        
+        <div class="service-features">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Oil & Filter Change</h4>
+              <p>Full synthetic, synthetic blend, and conventional oil changes</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Fluid Services</h4>
+              <p>Transmission, brake, power steering, and coolant services</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Tire Services</h4>
+              <p>Rotation, balancing, alignment, and pressure checks</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Battery Service</h4>
+              <p>Testing, charging, and replacement services</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="electrical" class="service-detail">
+        <h3><i class="fas fa-bolt"></i> Auto Electrical Services</h3>
+        <p>Specialized electrical services to keep your vehicle's complex electronic systems functioning properly.</p>
+        
+        <div class="service-features">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Alternator & Starter</h4>
+              <p>Diagnostics, repair, and replacement services</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Wiring Repairs</h4>
+              <p>Complete wiring harness diagnostics and repair</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Lighting Systems</h4>
+              <p>Headlight, taillight, and interior lighting repairs</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>ECU Diagnostics</h4>
+              <p>Engine control unit testing and programming</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="red-car-logos">
+      <div class="red-logo">
+        <i class="fas fa-car"></i>
+        <span>Toyota</span>
+      </div>
+      <div class="red-logo">
+        <i class="fas fa-car-side"></i>
+        <span>BMW</span>
+      </div>
+      <div class="red-logo">
+        <i class="fas fa-truck-pickup"></i>
+        <span>Ford</span>
+      </div>
+      <div class="red-logo">
+        <i class="fas fa-shuttle-van"></i>
+        <span>Mercedes</span>
+      </div>
+      <div class="red-logo">
+        <i class="fas fa-car-alt"></i>
+        <span>Volkswagen</span>
+      </div>
+      <div class="red-logo">
+        <i class="fas fa-truck"></i>
+        <span>Nissan</span>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2 class="section-title">Transparent Pricing</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">We believe in honest, upfront pricing with no hidden fees. Here are some of our most popular services:</p>
+      
+      <div style="overflow-x: auto;">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Description</th>
+              <th>Price Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic Oil Change</td>
+              <td>Conventional oil and filter change</td>
+              <td class="price">R350 - R500</td>
+            </tr>
+            <tr>
+              <td>Synthetic Oil Change</td>
+              <td>Full synthetic oil and premium filter</td>
+              <td class="price">R600 - R850</td>
+            </tr>
+            <tr>
+              <td>Brake Pad Replacement</td>
+              <td>Front or rear brake pads replacement</td>
+              <td class="price">R800 - R1500</td>
+            </tr>
+            <tr>
+              <td>Battery Replacement</td>
+              <td>New battery installed (battery cost separate)</td>
+              <td class="price">R200 - R400</td>
+            </tr>
+            <tr>
+              <td>Diagnostic Scan</td>
+              <td>Computer diagnostic scan and report</td>
+              <td class="price">R300 - R600</td>
+            </tr>
+            <tr>
+              <td>Alternator Repair</td>
+              <td>Alternator testing and repair</td>
+              <td class="price">R1200 - R2500</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="text-align: center; margin-top: 20px; font-style: italic;">* Prices are estimates only. Final cost may vary based on vehicle make/model and specific requirements.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stats-container">
+        <div class="stat-item">
+          <i class="fas fa-user-tie" style="font-size: 40px;"></i>
+          <div class="stat-number">10+</div>
+          <div>Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-car" style="font-size: 40px;"></i>
+          <div class="stat-number">5000+</div>
+          <div>Vehicles Serviced</div>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-thumbs-up" style="font-size: 40px;"></i>
+          <div class="stat-number">98%</div>
+          <div>Customer Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-certificate" style="font-size: 40px;"></i>
+          <div class="stat-number">5</div>
+          <div>Certified Technicians</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <h2 class="section-title">Our Workshop Gallery</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto;">Take a look at our well-equipped workshop and some of our recent projects.</p>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Workshop">
+          <div class="gallery-caption">Our Modern Workshop</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Car repair">
+          <div class="gallery-caption">Engine Diagnostics</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Car service">
+          <div class="gallery-caption">Professional Service</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Electrical work">
+          <div class="gallery-caption">Electrical System Repair</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Brake service">
+          <div class="gallery-caption">Brake System Service</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Team">
+          <div class="gallery-caption">Our Professional Team</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brands">
+      <h2 class="section-title">Brands We Work With</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto;">We service all makes and models, and use quality parts from trusted manufacturers.</p>
+      
+      <div class="brand-logos">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Bosch_logo.svg/1280px-Bosch_logo.svg.png" alt="Bosch">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Castrol_logo.svg/1280px-Castrol_logo.svg.png" alt="Castrol">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Brembo_Logo.svg/1280px-Brembo_Logo.svg.png" alt="Brembo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Denso_logo.svg/1280px-Denso_logo.svg.png" alt="Denso">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mobil_1_logo.svg/1280px-Mobil_1_logo.svg.png" alt="Mobil 1">
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto;">Don't just take our word for it - hear from our satisfied customers.</p>
+      
+      <div class="testimonial-slider">
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <div class="testimonial-text">
+            Emmanual's team fixed my car's electrical issues when three other workshops couldn't figure it out. Their diagnostic skills are unmatched in Diepkloof.
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="testimonial-author">- Thabo M.</div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <div class="testimonial-text">
+            Honest service at fair prices. They explained everything clearly and didn't try to sell me services I didn't need. My go-to workshop now.
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="testimonial-author">- Sarah K.</div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <div class="testimonial-text">
+            Quick turnaround on my brake repairs. The team was professional and even gave me a ride home while they worked on my car. Highly recommended!
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+          <div class="testimonial-author">- James L.</div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <div class="testimonial-text">
+            Fixed my diesel bakkie's turbo issues at half the price the dealer quoted. The work was done right the first time. Will definitely be back.
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="testimonial-author">- David T.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">Find answers to common questions about our services and policies.</p>
+      
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            What types of vehicles do you service? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>We service all makes and models of both petrol and diesel vehicles, including passenger cars, SUVs, light trucks, and bakkies. Our technicians are trained to work on domestic and imported vehicles alike.</p>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            Do you offer warranty on your repairs? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Yes, we stand behind our work. Most repairs come with a 6-month/10,000km warranty (whichever comes first). Parts may have separate manufacturer warranties. Ask our service advisors for specific warranty information on your repair.</p>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            How long will my repair take? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Repair times vary depending on the service needed. Simple services like oil changes can often be completed in under an hour, while major repairs may take a day or more. We'll provide an estimated completion time when you bring your vehicle in for service.</p>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            Do I need an appointment? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>While walk-ins are welcome, we recommend scheduling an appointment to ensure prompt service. You can book online, by phone, or through WhatsApp. Emergency services are available 24/7 for roadside assistance and breakdowns.</p>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            What payment methods do you accept? <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>We accept cash, all major credit/debit cards, EFT payments, and SnapScan. Unfortunately, we do not currently accept checks or payment plans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-form">
+      <h2 class="section-title">Book Your Service Online</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">Schedule your appointment conveniently online and we'll confirm your booking shortly.</p>
+      
+      <div id="form-message" class="form-message">
+        <!-- Message will appear here -->
+      </div>
+      
+      <form id="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" class="form-control" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="vehicle">Vehicle Make/Model *</label>
+            <input type="text" id="vehicle" name="vehicle" class="form-control" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Service Needed *</label>
+            <select id="service" name="service" class="form-control" required>
+              <option value="">Select a Service</option>
+              <option value="Vehicle Inspection">Vehicle Inspection</option>
+              <option value="Oil Change">Oil Change</option>
+              <option value="Brake Service">Brake Service</option>
+              <option value="Electrical Repair">Electrical Repair</option>
+              <option value="Engine Repair">Engine Repair</option>
+              <option value="Diagnostics">Diagnostics</option>
+              <option value="Other Service">Other Service</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred Date *</label>
+            <input type="date" id="date" name="date" class="form-control" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Additional Details</label>
+          <textarea id="message" name="message" class="form-control" rows="4" placeholder="Describe your vehicle's issue or any special requests..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Booking Request</button>
+      </form>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="section-grid">
+        <div class="info-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Our Location</h3>
+          <p>5096 Hlabisa Street<br>Diepkloof Zone 5<br>Gauteng, South Africa</p>
+          <a href="https://goo.gl/maps/example" target="_blank" class="cta-button" style="padding: 8px 20px; font-size: 14px; margin-top: 15px;">
+            <i class="fas fa-directions"></i> Get Directions
+          </a>
+        </div>
+        
+        <div class="info-box">
+          <i class="fas fa-clock"></i>
+          <h3>Working Hours</h3>
+          <p><strong>Monday - Friday:</strong> 7:00 AM - 9:00 PM<br>
+          <strong>Saturday:</strong> 8:00 AM - 6:00 PM<br>
+          <strong>Sunday:</strong> 9:00 AM - 3:00 PM<br>
+          <strong>Emergency:</strong> 24/7</p>
+        </div>
+        
+        <div class="info-box">
+          <i class="fas fa-phone-alt"></i>
+          <h3>Contact Info</h3>
+          <p><strong>Phone:</strong> 072 235 0123<br>
+          <strong>WhatsApp:</strong> 072 235 0123<br>
+          <strong>Email:</strong> minkerbellxi@gmail.com<br>
+          <strong>Emergency:</strong> 072 235 0123</p>
+        </div>
+      </div>
+      
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3577.123456789012!2d27.90000000000001!3d-26.23694444444444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95a6c7d3c3c3c3%3A0x1e95a6c7d3c3c3c3!2sDiepkloof%2C%20Soweto%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1234567890123!5m2!1sen!2sza" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>About Us</h3>
+        <p>Emmanual's Auto Workshop has been providing top-quality auto electrical and mechanical services in Diepkloof since 2015. Our certified technicians are committed to excellence in every repair.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="#pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+          <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+          <li><a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Our Services</h3>
+        <ul class="footer-links">
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Auto Electrical</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Engine Repair</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Brake Service</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Diagnostics</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Maintenance</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Roadside Assistance</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Contact Info</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>5096 Hlabisa Street, Diepkloof Zone 5</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span>072 235 0123</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>minkerbellxi@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon-Fri: 7:00 - 21:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2025 Emmanual's Auto Electrician & Mechanical Workshop. All Rights Reserved.</p>
+      <p>Website designed with <i class="fas fa-heart" style="color: #d9534f;"></i> for Diepkloof community</p>
+    </div>
+  </footer>
+
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // Initialize EmailJS
+    emailjs.init("bUMB5jWPqeviArjuK");
+    
+    // Show/hide service details
+    function showService(type) {
+      // Hide all service details
+      document.querySelectorAll('.service-detail').forEach(div => {
+        div.classList.remove('active');
+      });
+      
+      // Deactivate all buttons
+      document.querySelectorAll('.service-button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Show selected service and activate its button
+      document.getElementById(type).classList.add('active');
+      event.currentTarget.classList.add('active');
+      
+      // Smooth scroll to service
+      document.getElementById(type).scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    
+    // Accordion functionality
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      const content = header.nextElementSibling;
+      
+      // Toggle active class on header
+      header.classList.toggle('active');
+      
+      // Toggle active class on content
+      content.classList.toggle('active');
+      
+      // Close other open items
+      document.querySelectorAll('.accordion-item').forEach(accordionItem => {
+        if (accordionItem !== item) {
+          accordionItem.querySelector('.accordion-header').classList.remove('active');
+          accordionItem.querySelector('.accordion-content').classList.remove('active');
+        }
+      });
+    }
+    
+    // Back to top button
+    window.addEventListener('scroll', function() {
+      const backToTop = document.getElementById('backToTop');
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    document.getElementById('backToTop').addEventListener('click', function() {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          
+          // Update URL without jumping
+          history.pushState(null, null, targetId);
+        }
+      });
+    });
+    
+    // Set minimum date for booking to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').min = today;
+    
+    // Form submission handling with EmailJS
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const form = this;
+      const messageDiv = document.getElementById('form-message');
+      const submitBtn = form.querySelector('.btn-submit');
+      const originalText = submitBtn.innerHTML;
+      
+      // Show loading state
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      submitBtn.disabled = true;
+      
+      // Hide any previous messages
+      messageDiv.style.display = 'none';
+      messageDiv.className = 'form-message';
+      
+      // Collect form data
+      const templateParams = {
+        from_name: document.getElementById('name').value,
+        from_phone: document.getElementById('phone').value,
+        from_email: document.getElementById('email').value || 'Not provided',
+        vehicle_info: document.getElementById('vehicle').value,
+        service_type: document.getElementById('service').value,
+        preferred_date: document.getElementById('date').value,
+        message: document.getElementById('message').value || 'No additional details provided',
+        timestamp: new Date().toLocaleString('en-ZA', { 
+          timeZone: 'Africa/Johannesburg',
+          dateStyle: 'full',
+          timeStyle: 'medium'
+        }),
+        workshop_email: 'minkerbellxi@gmail.com'
+      };
+      
+      console.log('Sending email with data:', templateParams);
+      
+      // Send email using EmailJS
+      emailjs.send('service_ktmkffd', 'template_9vd4hfc', templateParams)
+        .then(function(response) {
+          console.log('SUCCESS!', response.status, response.text);
+          
+          // Show success message
+          messageDiv.className = 'form-message success';
+          messageDiv.innerHTML = `
+            <i class="fas fa-check-circle"></i> 
+            <h3>Thank you, ${templateParams.from_name}!</h3>
+            <p>Your booking request has been sent successfully.</p>
+            <p><strong>Service:</strong> ${templateParams.service_type}</p>
+            <p><strong>Preferred Date:</strong> ${templateParams.preferred_date}</p>
+            <p>We will contact you at <strong>${templateParams.from_phone}</strong> to confirm your appointment.</p>
+          `;
+          messageDiv.style.display = 'block';
+          
+          // Reset form
+          form.reset();
+        })
+        .catch(function(error) {
+          console.log('FAILED...', error);
+          
+          // Show error message
+          messageDiv.className = 'form-message error';
+          messageDiv.innerHTML = `
+            <i class="fas fa-exclamation-triangle"></i> 
+            <h3>Sorry, there was an error!</h3>
+            <p>Please call us directly at <strong>072 235 0123</strong> or WhatsApp us to book your appointment.</p>
+            <p>Error: ${error.text || 'Unable to send email'}</p>
+          `;
+          messageDiv.style.display = 'block';
+        })
+        .finally(function() {
+          // Reset button state
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          
+          // Scroll to message
+          messageDiv.scrollIntoView({behavior: 'smooth', block: 'center'});
+        });
+    });
+  </script>
+</body>
+</html>
